@@ -252,8 +252,8 @@ class CoverImage extends StatelessWidget {
   }
 }
 
-class Thumb extends StatelessWidget {
-  const Thumb({super.key, this.track, this.url, this.seed, this.size = 46, this.radius = 12});
+class CoverThumb extends StatelessWidget {
+  const CoverThumb({super.key, this.track, this.url, this.seed, this.size = 46, this.radius = 12});
 
   final Track? track;
   final String? url;
@@ -397,7 +397,7 @@ class TrackTile extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 6),
         child: Row(children: [
-          Thumb(track: track),
+          CoverThumb(track: track),
           const SizedBox(width: 12),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

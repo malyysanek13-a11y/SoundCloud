@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
@@ -104,7 +105,7 @@ class _ShellState extends State<Shell> {
   @override
   void initState() {
     super.initState();
-    Permission.notification.request();
+    if (Platform.isAndroid) Permission.notification.request();
   }
 
   @override
@@ -181,7 +182,7 @@ class MiniPlayer extends StatelessWidget {
       onTap: () => openPlayer(context),
       padding: const EdgeInsets.fromLTRB(8, 8, 8, 8),
       child: Row(children: [
-        Thumb(track: t, size: 46, radius: 18),
+        CoverThumb(track: t, size: 46, radius: 18),
         const SizedBox(width: 12),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -249,7 +250,7 @@ class LibraryScreen extends StatelessWidget {
                   padding: const EdgeInsets.all(12),
                   onTap: () => push(c, PlaylistScreen(p)),
                   child: Row(children: [
-                    Thumb(
+                    CoverThumb(
                         track: p.tracks.firstOrNull,
                         url: p.coverUrl,
                         seed: p.id,
@@ -326,7 +327,7 @@ class PlaylistScreen extends StatelessWidget {
               ),
               const SizedBox(height: 14),
               Center(
-                child: Thumb(
+                child: CoverThumb(
                     track: p.tracks.firstOrNull,
                     url: p.coverUrl,
                     seed: p.id,
@@ -606,7 +607,7 @@ class _ImportLinkScreenState extends State<ImportLinkScreen> {
               padding: const EdgeInsets.all(16),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Row(children: [
-                  Thumb(url: i.thumb, seed: i.url, size: 86, radius: 20),
+                  CoverThumb(url: i.thumb, seed: i.url, size: 86, radius: 20),
                   const SizedBox(width: 14),
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -742,7 +743,7 @@ class _OwnTrackScreenState extends State<OwnTrackScreen> {
             ),
             const SizedBox(height: 16),
             GlassPill(
-              audioPath == null ? tr('pickfile') : audioPath!.split('/').last,
+              audioPath == null ? tr('pickfile') : audioPath!.split(RegExp(r'[\\/]')).last,
               Icons.audio_file_rounded,
               _pickAudio,
             ),
